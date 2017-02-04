@@ -365,7 +365,7 @@ be a good comparison between repos)
 			group by issues.id) as earliest_member_comments) as time_to_member_comment
 	group by project_id
 
-## Get contributors for a project
+## Contributors for a project
 
 ```
 # Gets the count of types of contributions by user, only returning users who have interacted with a project in some way
