@@ -1,5 +1,3 @@
-# SQL Queries
-
 The following queries are based on GHTorrent database.  The SQL is for all repos, but the addition
 of a where clause will make any of them specific to a certain repo:
 
