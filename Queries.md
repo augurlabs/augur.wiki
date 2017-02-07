@@ -4,7 +4,7 @@ of a where clause will make any of them specific to a certain repo:
 This is some documentation about the GHTorrent database.  It contains a database schema and descriptions of the tables: http://ghtorrent.org/relational.html
 
 ## Number of Members per Project
-
+Members are users with commit access to the repository.
 
 	select count(distinct project_members.user_id) as num_members, projects.name as project_name, url
 	from project_members join projects on project_members.repo_id = projects.id
