@@ -1,7 +1,7 @@
 The following queries are based on GHTorrent database.  The SQL is for all repos, but the addition
 of a where clause will make any of them specific to a certain repo:
 
-
+This is some documentation about the GHTorrent database.  It contains a database schema and descriptions of the tables: http://ghtorrent.org/relational.html
 
 ## Number of Members per Project
 
