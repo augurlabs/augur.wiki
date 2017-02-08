@@ -53,38 +53,15 @@ For the following SQL, I am considering the author to be the contributer.
 
 ### Activity Level of Contributors
 
-For the purposes of this SQL, I have defined it as the median number of commits to this repo per contributer.
-I decided against mean because this could lead to skewing if one committer commits 1000 and the rest commit 1
-
-Unfortunately, there is no median calculaton in SQL.
-
-I have found a median calculation for SQL on stackoverflow and tested it on a test table.
-Here it is, column and table names modified for clarity
-
-http://dba.stackexchange.com/questions/2519/how-do-i-find-the-median-value-of-a-column-in-mysql
-answered by Jeff Humphreys
-
-	SELECT AVG(column_name) median 
-	FROM(
-	  SELECT x.column_name, SUM(SIGN(1.0-SIGN(y.column_name-x.column_name))) diff, count(*) nofitems, floor(count(*)+1/2)
-	  FROM table_name x, table_name y
-	  GROUP BY x.column_name
-	  HAVING SUM(SIGN(1.0-SIGN(y.column_name-x.column_name))) = floor((COUNT(*)+1)/2)
-	      OR SUM(SIGN(1.0-SIGN(y.column_name-x.column_name))) = ceiling((COUNT(*)+1)/2)
-	) x;
+For the purposes of this SQL, I have defined it as the number of commits to this repo per contributer.
 
 The following query finds the total number of commits per repo per contributor.
-This query will then be combined with the median calculation from above 
-to determine median commits per repo per contributor (or it could be used
-in combination with other methods of determining activity level)
 
 	select project_commits.project_id as project_id, commits.author_id as author_id, count(project_commits.commit_id) as num_commits
 		from commits
 	    join project_commits on commits.id = project_commits.commit_id
 	    join projects on projects.id = project_commits.project_id
 	group by project_id, author_id
-
-I am working on a combination query for the median of contributer activity, but so far my attempts take too long to run and MySQL server times out.
 
 # Pull Requests
 
