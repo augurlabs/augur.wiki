@@ -4,7 +4,7 @@
 
 ### Outreach
 - Attend LF OSLS
-- Recruit participants from LF OSLS
+- Recruit participants from LF OSLS and people Matt knows
 
 ### Academic
 - Update indicators based on observations and discussions at LF OSLS
