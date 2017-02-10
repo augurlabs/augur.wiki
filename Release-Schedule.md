@@ -9,6 +9,9 @@
 ### Academic
 - Update indicators based on observations and discussions at LF OSLS
 - Summarize signalling theory for paper 1 (Georg)
+- Start collecting literature on 
+  - community health and sustainability 
+  - metrics and indicators
 
 
 ## March 10: Spring Training
