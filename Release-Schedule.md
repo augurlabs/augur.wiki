@@ -3,9 +3,12 @@
 ### Technical
 
 ### Outreach
+- Attend LF OSLS
+- Recruit participants from LF OSLS
 
 ### Academic
-
+- Update indicators based on observations and discussions at LF OSLS
+- Write introduction to paper 1 (Georg)
 
 
 ## March 10: Spring Training
