@@ -12,7 +12,7 @@
 - Start collecting literature on 
   - community health and sustainability 
   - metrics and indicators
-
+- Update interview protocol based on what we see in any of the literature.
 
 ## March 10: Spring Training
 
