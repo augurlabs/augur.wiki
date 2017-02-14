@@ -2,7 +2,9 @@
 
 ### Technical
 - Metrics worked through from end to end
-- New
+- Look at some Existing GitHub Projects : Can we use the to get at certain metrics?
+ - https://github.com/DoSOCSv2/DoSOCSv2 -- for license and vulnerability information  
+ - https://github.com/linuxfoundation/cii-census - for vulnerability information 
 
 ### Outreach
 - Attend LF OSLS
