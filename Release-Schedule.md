@@ -1,6 +1,8 @@
 ## February 24: Portlandia 
 
 ### Technical
+- Metrics worked through from end to end
+- 
 
 ### Outreach
 - Attend LF OSLS
