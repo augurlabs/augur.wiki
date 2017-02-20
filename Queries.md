@@ -203,6 +203,18 @@ Alternately, using the "company" field in the users table instead of the organiz
 
 # Issues
 
+### Table of Open and Closed Times
+
+The query does not account for reopening times, which is why some issues seem to have multiple closing times
+
+    SELECT projects.name, issues.id, issues.created_at as opened, closed.created_at as closed
+        FROM projects
+          JOIN issues 
+          ON projects.id = repo_id
+          LEFT OUTER JOIN (SELECT * FROM issue_events
+          WHERE issue_events.action = "closed") closed
+          ON issues.id = closed.issue_id
+
 
 ### Number of Open Issues (current)
 
