@@ -408,3 +408,23 @@ OR    commit_comments IS NOT NULL
 OR    pull_request_comments IS NOT NULL
 OR    issue_comments IS NOT NULL;
 ```
+##Location
+All of this rely on the user inputted location, so there are unusable values, but an api should be able to map the locations 
+
+###Member locations
+     	
+    SELECT project_members.user_id, projects.name as project_name, url, users.location
+	from project_members
+        JOIN projects on project_members.repo_id = projects.id
+        JOIN users on users.id =  project_members.user_id
+
+
+###Commits by location
+This could be useful in creating a commit heat map.
+
+     SELECT projects.name as project_name, projects.url as url, commits.author_id, commits.id, users.location
+            FROM commits 
+            JOIN project_commits on commits.id = project_commits.commit_id
+            JOIN projects on projects.id = project_commits.project_id
+            JOIN users on users.id = commits.author_id
+
