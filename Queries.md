@@ -419,7 +419,7 @@ All of this rely on the user inputted location, so there are unusable values, bu
         JOIN users on users.id =  project_members.user_id
 
 
-###Commits by location
+###Number of commits by location
 This could be useful in creating a commit heat map.
 
       SELECT projects.name as project_name, users.location, COUNT(users.location)
