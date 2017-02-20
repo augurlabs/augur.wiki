@@ -422,9 +422,9 @@ All of this rely on the user inputted location, so there are unusable values, bu
 ###Commits by location
 This could be useful in creating a commit heat map.
 
-     SELECT projects.name as project_name, projects.url as url, commits.author_id, commits.id, users.location
-            FROM commits 
-            JOIN project_commits on commits.id = project_commits.commit_id
-            JOIN projects on projects.id = project_commits.project_id
-            JOIN users on users.id = commits.author_id
-
+      SELECT projects.name as project_name, users.location, COUNT(users.location)
+           FROM commits
+           JOIN project_commits on commits.id = project_commits.commit_id
+           JOIN projects on projects.id = project_commits.project_id
+           JOIN users on users.id = commits.author_id
+           GROUP BY project_name, users.location
