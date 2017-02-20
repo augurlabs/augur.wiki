@@ -207,7 +207,7 @@ Alternately, using the "company" field in the users table instead of the organiz
 
 The query does not account for reopening times, which is why some issues seem to have multiple closing times
 
-    SELECT projects.name, issues.id, issues.created_at as opened, closed.created_at as closed
+    SELECT projects.name, issues.id, issues.created_at as opened, closed.created_at as closed, url
         FROM projects
           JOIN issues 
           ON projects.id = repo_id
