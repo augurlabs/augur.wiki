@@ -10,7 +10,16 @@ Members are users with commit access to the repository.
 	from project_members join projects on project_members.repo_id = projects.id
 	group by repo_id
 
+### Number of Commits from Project Members
 
+	select count(commits.id) as num_member_commits, projects.name as project_name, projects.url as url
+	from
+	commits
+	join projects on projects.id = commits.project_id
+	join users on commits.author_id = users.id
+	join project_members on project_members.repo_id = projects.id
+	where project_members.user_id = commits.author_id
+	group by projects.id
 
 
 ## Number of Contributors per Project:
