@@ -21,6 +21,16 @@ Members are users with commit access to the repository.
 	where project_members.user_id = commits.author_id
 	group by projects.id
 
+### Number of Commits from non project members
+
+	select count(commits.id) as num_commits, projects.name as project_name, projects.url as url
+	from
+	commits
+	join projects on commits.project_id = projects.id
+	join users on users.id = commits.author_id
+	where (projects.id, users.id) not in
+		(select repo_id, user_id from project_members)
+	group by projects.id
 
 ## Number of Contributors per Project:
 
