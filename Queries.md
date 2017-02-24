@@ -373,7 +373,7 @@ be a good comparison between repos)
 
 ## Forks
 
-### Number of direct forks for each project that is not itself a fork (does not count forks of forks)
+### Number of direct forks for each project that is not itself a fork (does not take into account forks of forks)
 
 	select base_projects.base_project_id, base_projects.name as base_project_name, 
 	base_projects.url as base_project_url, count(forks.id) as num_forks from 
