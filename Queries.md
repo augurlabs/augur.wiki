@@ -222,6 +222,13 @@ Alternately, using the "company" field in the users table instead of the organiz
 
 # Issues
 
+### Total issues by project
+
+	select count(issues.id) as total_issues, projects.name as project_name, projects.url as project_url from
+	issues join projects
+	on issues.repo_id = projects.id
+	group by projects.id
+
 ### Table of Open and Closed Times
 
 The query does not account for reopening times, which is why some issues seem to have multiple closing times
