@@ -371,6 +371,22 @@ be a good comparison between repos)
 			group by issues.id) as earliest_member_comments) as time_to_member_comment
 	group by project_id
 
+## Number of direct forks for each project that is not itself a fork (does not count forks of forks)
+
+select base_projects.base_project_id, base_projects.name as base_project_name, 
+	base_projects.url as base_project_url, count(forks.id) as num_forks from 
+
+	(select * from projects) as forks
+
+	right join
+
+	(select id as base_project_id, name, url from projects
+	where forked_from is null) as base_projects
+
+	on forks.forked_from = base_projects.base_project_id
+
+group by base_projects.base_project_id
+
 ## Contributors for a project
 
 ```
