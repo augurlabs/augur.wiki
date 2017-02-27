@@ -389,6 +389,26 @@ be a good comparison between repos)
 			group by issues.id) as earliest_member_comments) as time_to_member_comment
 	group by project_id
 
+# Time between opening and a committer responding to an issue
+
+```sql
+SELECT issues.id                       AS "issue_id", 
+       issues.created_at               AS "created_at",
+       MIN(issue_comments.created_at)  AS "responded_to"
+FROM issues
+JOIN issue_comments
+ON issue_comments.issue_id = issues.id
+WHERE issue_comments.user_id IN 
+    (SELECT users.id
+    FROM users
+    JOIN commits
+    WHERE commits.author_id = users.id
+    AND commits.project_id = 78852)
+AND issues.repo_id = 78852
+GROUP BY issues.id
+```
+
+
 ## Forks
 
 ### Number of direct forks for each project that is not itself a fork (does not take into account forks of forks)
