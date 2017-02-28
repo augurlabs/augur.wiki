@@ -389,7 +389,7 @@ be a good comparison between repos)
 			group by issues.id) as earliest_member_comments) as time_to_member_comment
 	group by project_id
 
-# Time between opening and a committer responding to an issue
+### Time between opening and a committer responding to an issue
 
 ```sql
 SELECT issues.id                       AS "issue_id", 
@@ -429,7 +429,7 @@ GROUP BY issues.id
 
 ## Contributors for a project
 
-```
+```SQL
 # Gets the count of types of contributions by user, only returning users who have interacted with a project in some way
 
 SET @owner = "rails";
