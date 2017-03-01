@@ -32,7 +32,7 @@ Members are users with commit access to the repository.
 		(select repo_id, user_id from project_members)
 	group by projects.id
 	
-## total number of commits per project:
+## Total number of commits per project:
 
 	select count(commits.id) as num_commits, projects.name as project_name, projects.url as url
 	from commits 
