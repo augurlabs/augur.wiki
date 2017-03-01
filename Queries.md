@@ -152,7 +152,8 @@ Assume that a pull request with a history record of being 'closed' but lacking o
 		where action = 'merged')
 	group by projects.id
 
-## Total number of organizations by project making pull requests (approved or not):
+## Organizations making pull requests
+Total number of organizations by project making pull requests (approved or not):
 
 	SELECT count(distinct org_id) as num_organizations, projects.name as project_name, url
 	FROM
