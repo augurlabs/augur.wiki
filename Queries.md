@@ -246,6 +246,8 @@ Alternately, using the "company" field in the users table instead of the organiz
 			group by issues.id) as earliest_member_comments) as time_to_member_comment
 	group by project_id
 
+## Issues submitted vs issues closed
+
 ### Total issues by project
 
 	select count(issues.id) as total_issues, projects.name as project_name, projects.url as project_url from
