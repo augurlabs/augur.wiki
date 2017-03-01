@@ -31,28 +31,6 @@ Members are users with commit access to the repository.
 	where (projects.id, users.id) not in
 		(select repo_id, user_id from project_members)
 	group by projects.id
-
-## Number of Contributors per Project:
-
-GitHub defines contributors as those who have made "Contributions to master, excluding merge commits"
-
-I do not see in the GHTorrent database schema a way to determine commits to master vs other branches,
-Nor a way to differentiate merge commits from other commits.
-
-Because of this, for the following SQL query I will define contributors as "users who have made a commit"
-
-When viewing the table, one may notice that there is a separate author_id and committer_id for each commit
-the commit author has written the code of the commit.
-the commit committer has made the commit
-example: author writes some code and does a pull request.  committer approves/merges the pull request
-
-For the following SQL, I am considering the author to be the contributer.
-
-	select projects.name as project_name, projects.url as url, count(distinct commits.author_id) as num_contributers
-	from commits 
-	join project_commits on commits.id = project_commits.commit_id
-	join projects on projects.id = project_commits.project_id
-	group by project_commits.project_id
 	
 ## total number of commits per project:
 
@@ -486,6 +464,28 @@ OR    commit_comments IS NOT NULL
 OR    pull_request_comments IS NOT NULL
 OR    issue_comments IS NOT NULL;
 ```
+
+### Number of Contributors (committers) per Project:
+
+GitHub defines contributors as those who have made "Contributions to master, excluding merge commits"
+
+I do not see in the GHTorrent database schema a way to determine commits to master vs other branches,
+Nor a way to differentiate merge commits from other commits.
+
+Because of this, for the following SQL query I will define contributors as "users who have made a commit"
+
+When viewing the table, one may notice that there is a separate author_id and committer_id for each commit
+the commit author has written the code of the commit.
+the commit committer has made the commit
+example: author writes some code and does a pull request.  committer approves/merges the pull request
+
+For the following SQL, I am considering the author to be the contributor.
+
+	select projects.name as project_name, projects.url as url, count(distinct commits.author_id) as num_contributers
+	from commits 
+	join project_commits on commits.id = project_commits.commit_id
+	join projects on projects.id = project_commits.project_id
+	group by project_commits.project_id
 
 ##Location
 All of this rely on the user inputted location, so there are unusable values, but an api should be able to map the locations 
