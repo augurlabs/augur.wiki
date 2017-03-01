@@ -10,6 +10,9 @@ Members are users with commit access to the repository.
 	from project_members join projects on project_members.repo_id = projects.id
 	group by repo_id
 
+## Commits from project members vs non-members
+   Project members have commit rights for the repo.
+
 ### Number of Commits from Project Members
 
 	select count(commits.id) as num_member_commits, projects.name as project_name, projects.url as url
