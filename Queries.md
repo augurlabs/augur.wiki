@@ -92,6 +92,8 @@ The following query finds the total number of commits per repo per contributor.
 	    where action = 'closed')
 	group by projects.id
 
+## Pull Request Acceptance Rate
+
 ### Pull Requests Accepted
 
 Assume that a pull request with a history record of being 'merged' has been accepted
