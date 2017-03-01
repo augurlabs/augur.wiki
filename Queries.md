@@ -246,6 +246,25 @@ Alternately, using the "company" field in the users table instead of the organiz
 			group by issues.id) as earliest_member_comments) as time_to_member_comment
 	group by project_id
 
+### Time between opening and a committer responding to an issue
+
+```sql
+SELECT issues.id                       AS "issue_id", 
+       issues.created_at               AS "created_at",
+       MIN(issue_comments.created_at)  AS "responded_to"
+FROM issues
+JOIN issue_comments
+ON issue_comments.issue_id = issues.id
+WHERE issue_comments.user_id IN 
+    (SELECT users.id
+    FROM users
+    JOIN commits
+    WHERE commits.author_id = users.id
+    AND commits.project_id = 78852)
+AND issues.repo_id = 78852
+GROUP BY issues.id
+```
+
 ## Issues submitted vs issues closed
 
 ### Total issues by project
@@ -373,25 +392,6 @@ be a good comparison between repos)
 		join issue_labels on issue_labels.label_id = repo_labels.id
 	where repo_labels.name = 'bug'
 	group by projects.id, repo_labels.id 
-
-### Time between opening and a committer responding to an issue
-
-```sql
-SELECT issues.id                       AS "issue_id", 
-       issues.created_at               AS "created_at",
-       MIN(issue_comments.created_at)  AS "responded_to"
-FROM issues
-JOIN issue_comments
-ON issue_comments.issue_id = issues.id
-WHERE issue_comments.user_id IN 
-    (SELECT users.id
-    FROM users
-    JOIN commits
-    WHERE commits.author_id = users.id
-    AND commits.project_id = 78852)
-AND issues.repo_id = 78852
-GROUP BY issues.id
-```
 
 
 ## Forks
