@@ -62,6 +62,8 @@ The following query finds the total number of commits per repo per contributor.
 
 # Pull Requests
 
+## Pull Requests Made vs Pull Requests Closed
+
 ### All pull requests that were created
 
 	SELECT count(distinct pull_request_id) as num_opened, projects.name as project_name, projects.url as url
