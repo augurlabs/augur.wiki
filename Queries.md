@@ -97,14 +97,6 @@ The following query finds the total number of commits per repo per contributor.
 	    where action = 'closed')
 	group by projects.id
 
-### Comments per Pull Request
-
-     SELECT projects.name, pull_request_comments.pull_request_id, COUNT(pull_request_comments.comment_id) as "Number of Comments"
-     FROM pull_requests
-     JOIN pull_request_comments ON pull_requests.id = pull_request_comments.pull_request_id
-     JOIN projects ON projects.id = pull_requests.base_repo_id
-     GROUP BY pull_request_id
-
 ## Pull Request Acceptance Rate
 
 ### Pull Requests Accepted
