@@ -206,6 +206,26 @@ Alternately, using the "company" field in the users table instead of the organiz
 		) as user_count
 	group by project_id
 
+### Number of Comments and Pull Requests Opened per Day
+
+    SELECT projects.name, date_created, num_of_com, num_open
+      FROM (SELECT projects.id AS project_id, DATE(pull_request_comments.created_at) AS created_at, COUNT(pull_request_comments.comment_id) AS num_of_com
+           FROM pull_requests
+           JOIN projects ON projects.id = pull_requests.base_repo_id
+           JOIN pull_request_comments ON pull_request_comments.pull_request_id = pull_requests.id
+           GROUP BY project_id, created_at) comments
+    JOIN (SELECT count(distinct pull_request_id) AS num_open, projects.id as repo_id, DATE(pull_request_history.created_at) AS date_created
+          FROM pull_request_history
+          JOIN pull_requests ON pull_request_history.pull_request_id = pull_requests.id
+          JOIN projects ON pull_requests.base_repo_id = projects.id
+          WHERE pull_request_id NOT IN
+          (SELECT pull_request_id
+          FROM pull_request_history
+          WHERE ACTION = 'closed')
+            GROUP BY projects.id, date_created) open ON open.date_created = comments.created_at AND comments.project_id = open.repo_id
+     JOIN projects ON projects.id = comments.project_id
+
+
 # Issues
 
 ## Issue Response Rate
