@@ -375,6 +375,15 @@ The query does not account for reopening times, which is why some issues seem to
 	) as comments_per_issue
 	GROUP BY project_id
 
+### Number of Issue Comments Over Time
+    
+    SELECT projects.name as project_name, COUNT(issue_comments.comment_id), DATE(issue_comments.created_at) AS date_commented
+    FROM issue_comments
+        JOIN issues ON issues.id = issue_comments.issue_id
+        JOIN projects ON projects.id = issues.repo_id
+        GROUP BY projects.id, date_commented
+
+
 
 
 ### Amount of time a closed issue was open before closing (excludes open issues)
