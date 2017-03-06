@@ -97,7 +97,7 @@ The following query finds the total number of commits per repo per contributor.
 	    where action = 'closed')
 	group by projects.id
 
-### Pull Request Acceptance Rate
+### Pull Request Acceptance Rate (Merged over Opened)
 
     SELECT projects.name as project_name, DATE(date_created), CAST(num_approved AS DECIMAL)/CAST(num_open AS DECIMAL) AS approved_over_opened
     FROM (SELECT COUNT(DISTINCT pull_request_id) AS num_approved, projects.name AS project_name, DATE(pull_request_history.created_at) AS accepted_on
@@ -383,8 +383,13 @@ The query does not account for reopening times, which is why some issues seem to
         JOIN projects ON projects.id = issues.repo_id
         GROUP BY projects.id, date_commented
 
+### Number of Comments per Issue 
 
-
+    SELECT projects.name as project_name, issue_comments.issue_id, COUNT(issue_comments.comment_id)
+        FROM issue_comments
+        JOIN issues ON issues.id = issue_comments.issue_id
+        JOIN projects ON projects.id = issues.repo_id
+        GROUP BY issue_comments.issue_id
 
 ### Amount of time a closed issue was open before closing (excludes open issues)
 
