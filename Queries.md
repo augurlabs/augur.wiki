@@ -561,4 +561,4 @@ This could be useful in creating a commit heat map.
            JOIN project_commits on commits.id = project_commits.commit_id
            JOIN projects on projects.id = project_commits.project_id
            JOIN users on users.id = commits.author_id
-           GROUP BY project_name, users.location
+           GROUP BY projects.id, users.location
