@@ -39,12 +39,39 @@ GHDataAPIClient.prototype.age = function (params) {
 
 ### Step 4. Write the UI
 
-In [health-report.js](https://github.com/OSSHealth/ghdata/blob/master/ghdata/static/scripts/ghdata-api-client.js) you'll now be able to call `this.api.age()` while in the buildReport function. [ghdata-api-client.js](https://github.com/OSSHealth/ghdata/blob/master/ghdata/static/scripts/ghdata-api-client.js) returns a Promise, so you'll need to write your code in context of the fufillment of that promise:
+In [health-report.js](https://github.com/OSSHealth/ghdata/blob/master/ghdata/static/scripts/health-report.js) you'll now be able to call `this.api.age()` while in the buildReport function. [ghdata-api-client.js](https://github.com/OSSHealth/ghdata/blob/master/ghdata/static/scripts/ghdata-api-client.js) returns a Promise, so you'll need to write your code in context of the fufillment of that promise:
 
 ```js
 this.api.age().then(function (age) {
   console.log(age);
 })
 ```
+
+If you are creating a metric that is a timeseries (like the ones that exist now), you'll need to add a `<div>` to the html:
+
+```html
+<div class="four columns" id="your-timeseries-name-over-time"></div>
+```
+
+Then write the new method in [health-report.js](https://github.com/OSSHealth/ghdata/blob/master/ghdata/static/scripts/health-report.js):
+
+```js
+this.api.yourMetricName().then(function (yourMetric) {
+MG.data_graphic({
+    title: "Stars/Week",
+    data: MG.convert.date(yourMetric, 'date', '%Y-%m-%dT%H:%M:%S.%LZ'),
+    chart_type: 'point',
+    least_squares: true,
+    full_width: true,
+    height: 300,
+    color_range: ['#aaa'],
+    x_accessor: 'date',
+    y_accessor: 'watchers',
+    target: '#your-timeseries-name-over-time'
+});
+```
+
+
+
 
 You're done! The metric should be fully integrated into GHData.
