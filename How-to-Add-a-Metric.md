@@ -37,7 +37,7 @@ GHDataAPIClient.prototype.age = function (params) {
 };
 ```
 
-### Step 4. Write the UI interface
+### Step 4. Write the UI
 
 In [health-report.js](https://github.com/OSSHealth/ghdata/blob/master/ghdata/static/scripts/ghdata-api-client.js) you'll now be able to call `this.api.age()` while in the buildReport function. [ghdata-api-client.js](https://github.com/OSSHealth/ghdata/blob/master/ghdata/static/scripts/ghdata-api-client.js) returns a Promise, so you'll need to write your code in context of the fufillment of that promise:
 
