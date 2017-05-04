@@ -609,7 +609,7 @@ Next we need to figure out how many commits were made by that user.
 		    group by projects.id) as earliest_committers)
     GROUP BY projects.id, WEEK(commits.created_at)
 
-Users other than that user:
+Commits made by users other than that user:
 
     SELECT count(commits.id), projects.name, WEEK(commits.created_at)
     FROM users
@@ -625,6 +625,9 @@ Users other than that user:
 		    group by projects.id) as earliest_committers)
     GROUP BY projects.id, WEEK(commits.created_at)
 
+### Reopened issues
+
+Rate of issues closed but discussion continues or issues that were closed and re-opened
 
 Reopened issues:
 
