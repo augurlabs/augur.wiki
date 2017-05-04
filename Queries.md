@@ -577,104 +577,108 @@ This could be useful in creating a commit heat map.
            JOIN users on users.id = commits.author_id
            GROUP BY projects.id, users.location
 
+###Contribution Diversity
+
+Ratio of code committed by contributors other than original project initiator
+Contributions are going up beyond the core team
 
 The below query tries to discover the creator of the GitHub repository.  The assumption is that the first person to commit to a GitHub repository after it is created is the creator of the repository.
 
-SELECT projects.created_at as project_created, min(commits.created_at) as commit_created,
- users.name
-FROM projects
-JOIN project_commits on projects.id = project_commits.project_id
-JOIN commits on project_commits.commit_id = commits.id
-JOIN users on commits.author_id = users.id
-WHERE commits.created_at > projects.created_at
-group by projects.id
+    SELECT projects.created_at as project_created, min(commits.created_at) as commit_created,
+     users.name
+    FROM projects
+    JOIN project_commits on projects.id = project_commits.project_id
+    JOIN commits on project_commits.commit_id = commits.id
+    JOIN users on commits.author_id = users.id
+    WHERE commits.created_at > projects.created_at
+    group by projects.id
 
 Next we need to figure out how many commits were made by that user.
 
-SELECT count(commits.id), projects.name, WEEK(commits.created_at)
-FROM users
-JOIN commits on users.id = commits.author_id
-JOIN projects on projects.id = commits.project_id
-WHERE (users.id, projects.id) IN
-	(SELECT user_id, project_id FROM
-		(SELECT users.id as user_id, projects.id as project_id, min(commits.created_at) 
-		FROM commits
-		JOIN projects on projects.id = commits.project_id
-		JOIN users on commits.author_id = users.id
-		WHERE commits.created_at > projects.created_at
-		group by projects.id) as earliest_committers)
-GROUP BY projects.id, WEEK(commits.created_at)
+    SELECT count(commits.id), projects.name, WEEK(commits.created_at)
+    FROM users
+    JOIN commits on users.id = commits.author_id
+    JOIN projects on projects.id = commits.project_id
+    WHERE (users.id, projects.id) IN
+    	(SELECT user_id, project_id FROM
+	    	(SELECT users.id as user_id, projects.id as project_id, min(commits.created_at) 
+		    FROM commits
+		    JOIN projects on projects.id = commits.project_id
+		    JOIN users on commits.author_id = users.id
+		    WHERE commits.created_at > projects.created_at
+		    group by projects.id) as earliest_committers)
+    GROUP BY projects.id, WEEK(commits.created_at)
 
 Users other than that user:
 
-SELECT count(commits.id), projects.name, WEEK(commits.created_at)
-FROM users
-JOIN commits on users.id = commits.author_id
-JOIN projects on projects.id = commits.project_id
-WHERE (users.id, projects.id) NOT IN
-	(SELECT user_id, project_id FROM
-		(SELECT users.id as user_id, projects.id as project_id, min(commits.created_at) 
-		FROM commits
-		JOIN projects on projects.id = commits.project_id
-		JOIN users on commits.author_id = users.id
-		WHERE commits.created_at > projects.created_at
-		group by projects.id) as earliest_committers)
-GROUP BY projects.id, WEEK(commits.created_at)
+    SELECT count(commits.id), projects.name, WEEK(commits.created_at)
+    FROM users
+    JOIN commits on users.id = commits.author_id
+    JOIN projects on projects.id = commits.project_id
+    WHERE (users.id, projects.id) NOT IN
+	    (SELECT user_id, project_id FROM
+		    (SELECT users.id as user_id, projects.id as project_id, min(commits.created_at) 
+		    FROM commits
+		    JOIN projects on projects.id = commits.project_id
+		    JOIN users on commits.author_id = users.id
+		    WHERE commits.created_at > projects.created_at
+		    group by projects.id) as earliest_committers)
+    GROUP BY projects.id, WEEK(commits.created_at)
 
 
 Reopened issues:
 
-select count(distinct issues.id) as total_reopened_issues, projects.name as project_name
-from    
-issues join projects
-on issues.repo_id = projects.id
-join issue_events
-on issue_events.issue_id = issues.id
-where issue_events.action = 'reopened'
-group by projects.id
+    select count(distinct issues.id) as total_reopened_issues, projects.name as project_name
+    from    
+    issues join projects
+    on issues.repo_id = projects.id
+    join issue_events
+    on issue_events.issue_id = issues.id
+    where issue_events.action = 'reopened'
+    group by projects.id
 
 issues with comments after issue is closed:
 
-select count(distinct comment_issue_id) as num_issues_with_comments_after_closed, comment_project_name as project_name
-from
-(select issues.id as comment_issue_id, projects.id as comment_project_id, issue_comments.created_at as comment_date, projects.name as comment_project_name
-from issue_comments
-join issues on issue_comments.issue_id = issues.id
-join projects on projects.id = issues.repo_id) as comment_issues
-join
-(select issues.id as closed_issue_id, projects.id as closed_project_id, issue_events.created_at as closed_date
-from    
-issues join projects
-on issues.repo_id = projects.id
-join issue_events
-on issue_events.issue_id = issues.id
-where issue_events.action = 'closed') as closed_issues
-on closed_issue_id = comment_issue_id AND comment_project_id = closed_project_id AND comment_date > closed_date
-group by comment_project_id
+    select count(distinct comment_issue_id) as num_issues_with_comments_after_closed, comment_project_name as project_name
+    from
+    (select issues.id as comment_issue_id, projects.id as comment_project_id, issue_comments.created_at as comment_date, projects.name as comment_project_name
+    from issue_comments
+    join issues on issue_comments.issue_id = issues.id
+    join projects on projects.id = issues.repo_id) as comment_issues
+    join
+    (select issues.id as closed_issue_id, projects.id as closed_project_id, issue_events.created_at as closed_date
+    from    
+    issues join projects
+    on issues.repo_id = projects.id
+    join issue_events
+    on issue_events.issue_id = issues.id
+    where issue_events.action = 'closed') as closed_issues
+    on closed_issue_id = comment_issue_id AND comment_project_id = closed_project_id AND comment_date > closed_date
+    group by comment_project_id
 
 Issues with no comments after issue closed:
 
-select count(distinct issues.id) as num_issues_no_comments_after_close, projects.name as project_name
-from    
-issues join projects
-on issues.repo_id = projects.id
-join issue_events
-on issue_events.issue_id = issues.id
-where issue_events.action = 'closed' AND (issues.id, projects.id)
-	not in(
-    select comment_issue_id, comment_project_id
-	from
-	(select issues.id as comment_issue_id, projects.id as comment_project_id, issue_comments.created_at as comment_date, projects.name as comment_project_name
-	from issue_comments
-	join issues on issue_comments.issue_id = issues.id
-	join projects on projects.id = issues.repo_id) as comment_issues
-	join
-	(select issues.id as closed_issue_id, projects.id as closed_project_id, issue_events.created_at as closed_date
-	from    
-	issues join projects
-	on issues.repo_id = projects.id
-	join issue_events
-	on issue_events.issue_id = issues.id
-	where issue_events.action = 'closed') as closed_issues
-	on closed_issue_id = comment_issue_id AND comment_project_id = closed_project_id AND comment_date > closed_date)
-group by projects.id
+    select count(distinct issues.id) as num_issues_no_comments_after_close, projects.name as project_name
+    from    
+    issues join projects
+    on issues.repo_id = projects.id
+    join issue_events
+    on issue_events.issue_id = issues.id
+    where issue_events.action = 'closed' AND (issues.id, projects.id)
+	    not in(
+        select comment_issue_id, comment_project_id
+	    from
+	    (select issues.id as comment_issue_id, projects.id as comment_project_id, issue_comments.created_at as comment_date, projects.name as comment_project_name
+	    from issue_comments
+	    join issues on issue_comments.issue_id = issues.id
+	    join projects on projects.id = issues.repo_id) as comment_issues
+	    join
+	    (select issues.id as closed_issue_id, projects.id as closed_project_id, issue_events.created_at as closed_date
+	    from    
+	    issues join projects
+	    on issues.repo_id = projects.id
+	    join issue_events
+	    on issue_events.issue_id = issues.id
+	    where issue_events.action = 'closed') as closed_issues
+	    on closed_issue_id = comment_issue_id AND comment_project_id = closed_project_id AND comment_date > closed_date)
+    group by projects.id
