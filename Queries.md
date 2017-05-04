@@ -576,3 +576,47 @@ This could be useful in creating a commit heat map.
            JOIN projects on projects.id = project_commits.project_id
            JOIN users on users.id = commits.author_id
            GROUP BY projects.id, users.location
+
+
+The below query tries to discover the creator of the GitHub repository.  The assumption is that the first person to commit to a GitHub repository after it is created is the creator of the repository.
+
+SELECT projects.created_at as project_created, min(commits.created_at) as commit_created,
+ users.name
+FROM projects
+JOIN project_commits on projects.id = project_commits.project_id
+JOIN commits on project_commits.commit_id = commits.id
+JOIN users on commits.author_id = users.id
+WHERE commits.created_at > projects.created_at
+group by projects.id
+
+Next we need to figure out how many commits were made by that user.
+
+SELECT count(commits.id), projects.name, WEEK(commits.created_at)
+FROM users
+JOIN commits on users.id = commits.author_id
+JOIN projects on projects.id = commits.project_id
+WHERE (users.id, projects.id) IN
+	(SELECT user_id, project_id FROM
+		(SELECT users.id as user_id, projects.id as project_id, min(commits.created_at) 
+		FROM commits
+		JOIN projects on projects.id = commits.project_id
+		JOIN users on commits.author_id = users.id
+		WHERE commits.created_at > projects.created_at
+		group by projects.id) as earliest_committers)
+GROUP BY projects.id, WEEK(commits.created_at)
+
+Users other than that user:
+
+SELECT count(commits.id), projects.name, WEEK(commits.created_at)
+FROM users
+JOIN commits on users.id = commits.author_id
+JOIN projects on projects.id = commits.project_id
+WHERE (users.id, projects.id) NOT IN
+	(SELECT user_id, project_id FROM
+		(SELECT users.id as user_id, projects.id as project_id, min(commits.created_at) 
+		FROM commits
+		JOIN projects on projects.id = commits.project_id
+		JOIN users on commits.author_id = users.id
+		WHERE commits.created_at > projects.created_at
+		group by projects.id) as earliest_committers)
+GROUP BY projects.id, WEEK(commits.created_at)
