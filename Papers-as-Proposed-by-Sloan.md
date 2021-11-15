@@ -1,1 +1,0 @@
-Moved to: <https://github.com/OSSHealth/ResearchProject/blob/master/Papers.md>
