@@ -1,4 +1,4 @@
- - Schema Documentation
+ - High Level, Key Table Schema Overview
     - Issues
     - Commits
     - Pull Requests
