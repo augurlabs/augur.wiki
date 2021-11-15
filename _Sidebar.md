@@ -1,4 +1,4 @@
- - High Level, Key Table Schema Overview
+ - [High Level, Key Table Schema Overview](./High Level, Key Table Schema Overview)
     - Issues
     - Commits
     - Pull Requests
