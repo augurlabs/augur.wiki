@@ -1,1 +1,0 @@
-![](https://oss-augur.readthedocs.io/en/main/_images/20211011-augur-schema-v0.21.1.png)
